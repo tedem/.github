@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
+  <defs>
+    <linearGradient id="disc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f5fae"/><stop offset="1" stop-color="#0a1f3f"/></linearGradient>
+    <linearGradient id="rim" x1=".15" y1="0" x2=".85" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".45" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity=".35"/></linearGradient>
+    <linearGradient id="step" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".13"/><stop offset="1" stop-color="#fff" stop-opacity=".03"/></linearGradient>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8cc4ff"/><stop offset="1" stop-color="#3d8ff2"/></linearGradient>
+    <linearGradient id="chip" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".26"/><stop offset="1" stop-color="#fff" stop-opacity=".14"/></linearGradient>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+    <clipPath id="under"><rect x="792.0" y="424" width="312" height="72" rx="36.0"/></clipPath>
+  </defs>
+  <rect width="1280" height="640" fill="#000"/>
+  <g id="screen">
+    <circle cx="948" cy="320" r="236" fill="url(#disc)"/>
+    <circle cx="948" cy="320" r="165.2" fill="url(#step)"/>
+    <circle cx="948" cy="320" r="89.7" fill="url(#step)"/>
+    <path d="M948 320L948.0 154.8" stroke="#9fceff" stroke-opacity=".55" stroke-width="5"/>
+    <path d="M948 320L1078.2 218.3" stroke="#9fceff" stroke-opacity=".55" stroke-width="5"/>
+    <path d="M948 320L817.8 218.3" stroke="#9fceff" stroke-opacity=".55" stroke-width="5"/>
+    <path d="M948 320L1108.3 360.0" stroke="#9fceff" stroke-opacity=".55" stroke-width="5"/>
+    <path d="M948 320L787.7 360.0" stroke="#9fceff" stroke-opacity=".55" stroke-width="5"/>
+    <rect x="923.0" y="129.8" width="50" height="50" rx="14" fill="url(#tile)"/>
+    <rect x="1053.2" y="193.3" width="50" height="50" rx="14" fill="url(#tile)"/>
+    <rect x="792.8" y="193.3" width="50" height="50" rx="14" fill="url(#tile)"/>
+    <rect x="1083.3" y="335.0" width="50" height="50" rx="14" fill="url(#tile)"/>
+    <rect x="762.7" y="335.0" width="50" height="50" rx="14" fill="url(#tile)"/>
+    <circle cx="948" cy="320" r="234.5" fill="none" stroke="url(#rim)" stroke-width="3"/>
+  </g>
+  <rect x="898.0" y="267.0" width="100" height="126" rx="16" fill="#000" opacity=".5" filter="url(#soft)"/>
+  <path d="M914.0 257.0H968.0L998.0 287.0V367.0a16 16 0 0 1 -16 16H914.0a16 16 0 0 1 -16 -16V273.0a16 16 0 0 1 16 -16Z" fill="#fff"/>
+  <path d="M968.0 257.0V277.0a10 10 0 0 0 10 10H998.0Z" fill="#b9d6f7"/>
+  <path d="M920.0 311.0h56" stroke="#2f6fbd" stroke-width="8" stroke-linecap="round"/>
+  <path d="M920.0 332.0h56" stroke="#2f6fbd" stroke-width="8" stroke-linecap="round"/>
+  <path d="M920.0 353.0h36" stroke="#2f6fbd" stroke-width="8" stroke-linecap="round"/>
+  <rect x="792.0" y="436" width="312" height="72" rx="36.0" fill="#000" opacity=".45" filter="url(#soft)"/>
+  <g clip-path="url(#under)"><use href="#screen" filter="url(#soft)"/><rect x="792.0" y="424" width="312" height="72" fill="#050f1f" opacity=".45"/></g>
+  <rect x="793.0" y="425" width="310" height="70" rx="35.0" fill="url(#chip)" stroke="url(#rim)" stroke-width="2"/>
+  <text x="948" y="470.0" font-size="28" font-weight="600" text-anchor="middle" fill="#fff" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">CONTRIBUTING.md</text>
+  <text x="87" y="300" font-size="140" font-weight="600" letter-spacing="-5" fill="#fff" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">.github</text>
+  <text x="96" y="402" font-size="36" font-weight="500" letter-spacing="-.6" fill="#a1a1a6" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">One set of rules</text>
+  <text x="96" y="450" font-size="36" font-weight="500" letter-spacing="-.6" fill="#a1a1a6" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">for all my projects.</text>
+</svg>
