@@ -1,0 +1,28 @@
+name: Bug
+description: Something does not work as it should
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Found a security problem? Do not open an issue. Use "Report a vulnerability" on the Security tab.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: Say what you expected, too. Add pictures or error messages if you have them.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we see it ourselves?
+      placeholder: |
+        1. Go to …
+        2. Click …
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version and system
+      placeholder: 1.4.0, macOS 27, Safari
