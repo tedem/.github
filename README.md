@@ -1,6 +1,6 @@
 # .github
 
-![.github: one set of rules for all my projects. A document named CONTRIBUTING.md, connected to five projects around it](.github/assets/readme.png)
+![.github: one set of rules for all my projects. A document named CONTRIBUTING.md, connected to five projects around it](.github/assets/social-preview.png)
 
 The contributing rules and GitHub templates that all my projects share. They are kept here, in one place: a change made here holds in every project at once.
 
