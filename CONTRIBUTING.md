@@ -240,9 +240,14 @@ All English prose follows one style: commit bodies, pull requests, release notes
 | Always in figures      | Percentages, measurements, ages, money, and versions                                                             | 25%, 5 MB, 5 years old, $5, 1.4.0 |
 | Large numbers          | A figure and a word                                                                                              | 3 million                         |
 | Decimals and thousands | A period for decimals, a comma for thousands                                                                     | 3.14, 1,000                       |
-| Dates                  | Month, day, and year, with the month never shortened. `CHANGELOG.md` is the exception ([6.3](#63-release-notes)) | December 23, 2026                 |
+| Dates                  | Month, day, and year, with the month never shortened                                                             | December 23, 2026                 |
 | Times                  | "AM" and "PM" in capitals, without periods and without ":00"                                                     | 3 PM, 3:30 PM                     |
 | Centuries and decades  | Figures, and no apostrophe in decades                                                                            | 21st century, 1990s               |
+
+Dates have two exceptions:
+
+- In a commit message, a month with a day is shortened to three letters without a period: "Dec 23, 2026". A month without a day stays whole: "since September 2026".
+- `CHANGELOG.md` has its own form ([6.3](#63-release-notes)).
 
 #### Words and form
 
