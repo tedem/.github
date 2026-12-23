@@ -2,18 +2,18 @@
 
 ![.github: one set of rules for all my projects. A document named CONTRIBUTING.md, connected to five projects around it](.github/assets/social-preview.png)
 
-The contributing rules and GitHub templates that all my projects share. They are kept here, in one place: a change made here holds in every project at once.
+The contributing rules and GitHub templates that all my projects share. They are kept here, in one place: A change made here holds in every project at once.
 
 ## What is inside
 
 | File | What it is for |
 | --- | --- |
-| [`CONTRIBUTING.md`](CONTRIBUTING.md) | How to sign, write a commit message, name a branch, open a pull request and make a release |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | How to sign, write a commit message, name a branch, open a pull request, and make a release |
 | [Pull request template](.github/PULL_REQUEST_TEMPLATE.md) | What a pull request says: why, what changes, and how it was checked |
-| [Bug report](.github/ISSUE_TEMPLATE/bug.yml) | The form for something that does not work |
+| [Bug report](.github/ISSUE_TEMPLATE/bug.yml) | The form for something that doesn't work |
 | [Feature request](.github/ISSUE_TEMPLATE/feature.yml) | The form for an idea |
 
-New here? Start with [In short](CONTRIBUTING.md#in-short), the rules in ten lines.
+New here? Start with [In short](CONTRIBUTING.md#in-short), the rules in 10 lines.
 
 ## How it works
 
