@@ -1,10 +1,10 @@
 name: Bug
-description: Something does not work as it should
+description: Something doesn't work as it should
 labels: [bug]
 body:
   - type: markdown
     attributes:
-      value: Found a security problem? Do not open an issue. Use "Report a vulnerability" on the Security tab.
+      value: Found a security problem? Don't open an issue. Use **Report a vulnerability** on the **Security** tab.
   - type: textarea
     id: problem
     attributes:
@@ -17,8 +17,8 @@ body:
     attributes:
       label: How can we see it ourselves?
       placeholder: |
-        1. Go to …
-        2. Click …
+        1. Go to ...
+        2. Click ...
     validations:
       required: true
   - type: input
