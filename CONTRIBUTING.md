@@ -238,6 +238,21 @@ All English prose follows one style: commit bodies, pull requests, release notes
 | Possessive after *s*            | An apostrophe and an *s*                                                                    | James's                                                             |
 | List items                      | A period after a full sentence, none after anything shorter                                 | Restart the server. / Node 26 or later                              |
 
+#### Characters
+
+Every mark has one character, the plain one on the keyboard where there is one. This holds in every language and every text, the interface included:
+
+| Mark                     | Character                     | Never                      |
+| ------------------------ | ----------------------------- | -------------------------- |
+| Apostrophe               | `'` (U+0027)                  | `’`, `‘`, or `´`           |
+| Quotation marks          | `"` (U+0022)                  | `“`, `”`, `„`, `«`, or `»` |
+| Single quotation marks   | `'` (U+0027)                  | `‘` or `’`                 |
+| Hyphen, range, and minus | `-` (U+002D)                  | `–` or `−`                 |
+| Em dash                  | `—` (U+2014)                  | `–` or `--`                |
+| Ellipsis                 | `...`, three periods (U+002E) | `…`                        |
+
+Code, names, and exact quotations keep the characters they have. Backticks stay the mark for code, in commit messages and interface texts too, and code itself uses them freely. They never stand in for an apostrophe or a quotation mark.
+
 #### Numbers, dates, and times
 
 | Topic                  | Rule                                                                                            | Example                                   |
@@ -282,7 +297,7 @@ Dates have two exceptions:
 
 #### Turkish
 
-Turkish texts follow the spelling rules of the Turkish Language Association (TDK), with one exception: In titles, headings, and buttons, only the first word and proper names start with a capital letter, as in English. The serial comma is for English only: Turkish has no comma before *ve* or *veya*. What goes in italics, bold, quotation marks, or backticks is the same in Turkish. Numbers, dates, and punctuation follow TDK, and so does the place of a period or comma next to a quotation mark.
+Turkish texts follow the spelling rules of the Turkish Language Association (TDK), with one exception: In titles, headings, and buttons, only the first word and proper names start with a capital letter, as in English. The serial comma is for English only: Turkish has no comma before *ve* or *veya*. What goes in italics, bold, quotation marks, or backticks is the same in Turkish. Numbers, dates, and punctuation follow TDK, and so does the place of a period or comma next to a quotation mark. The characters are those listed above.
 
 ## 3. Commit types
 
