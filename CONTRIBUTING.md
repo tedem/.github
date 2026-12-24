@@ -278,7 +278,7 @@ Dates have two exceptions:
 | Titles of works                                     | Books and films in italics, articles in quotation marks                                                                                                               | *The Elements of Style*, "How to write a changelog" |
 | Words as words                                      | In italics, and code in backticks                                                                                                                                     | the word *color*, the property `color`              |
 | Emphasis                                            | Italics, and rarely. Bold is for names of buttons and the like, for labels that open a paragraph or list item, for key sentences, and for rule words such as **MUST** | *never* push                                        |
-| Italics in plain text                               | Commit messages and code comments show no italics: titles and words go in quotation marks, and emphasis has no mark                                                   | the word "color"                                    |
+| Italics in plain text                               | Commit messages and code comments show no italics: Titles and words go in quotation marks, and emphasis has no mark                                                   | the word "color"                                    |
 
 #### Turkish
 
@@ -338,7 +338,7 @@ Then answer in order and stop at the first type.
 2. Does someone using it see or get different behavior, other than speed?
    - Yes, and the old behavior was wrong ([4.2](#42-fix-or-feat)): `fix`
    - Yes, and the old behavior worked as intended: `feat`
-   - No: go on.
+   - No: Go on.
 3. Does it touch only documentation or comments? `docs`. Only tests? `test`. Only formatting? `style`
 4. Does it change the project's code to make it faster or lighter? `perf`
 5. Does it change the project's code in any other way? `refactor`
@@ -822,7 +822,7 @@ The rules hold here too. Nobody gets on by skipping signatures, checks, or hooks
 | A hook or check refuses something correct   | Fix the hook or check in a commit of its own first. A contributor who can't opens an issue                                                                                                                                                                                              |
 | Commits in a branch aren't signed           | `git rebase --force-rebase --gpg-sign main`, then `git push --force-with-lease`. This is allowed during a review too                                                                                                                                                                    |
 | The signing key is lost, stolen, or expired | Make a new key and add it to GitHub and to `allowed_signers` ([1.1](#11-signed-commits)). Remove a stolen one from GitHub at once. Older commits keep their "Verified" mark                                                                                                             |
-| A secret was committed                      | Not pushed yet: take it out of the commit. Pushed: revoke it first and make a new one, then tell the owner, look for signs that it was used, and take it out of the history and the tags ([2.6](#26-pushed-history-stays)). Last, ask GitHub Support to clear the copies it still holds |
+| A secret was committed                      | Not pushed yet: Take it out of the commit. Pushed: Revoke it first and make a new one, then tell the owner, look for signs that it was used, and take it out of the history and the tags ([2.6](#26-pushed-history-stays)). Last, ask GitHub Support to clear the copies it still holds |
 | A commit that was reverted comes back       | Use its original type and description. The body says what is different now                                                                                                                                                                                                              |
 | One `revert` takes back several commits     | Name what goes away, and list every hash: `Refs: <hash>, <hash>`                                                                                                                                                                                                                        |
 
