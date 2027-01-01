@@ -4,7 +4,7 @@ labels: [bug]
 body:
   - type: markdown
     attributes:
-      value: Found a security problem? Don't open an issue. Use **Report a vulnerability** on the **Security** tab.
+      value: Found a security problem? Don't describe it in an issue. Use **Report a vulnerability** on the **Security and quality** tab. If the button isn't there, open a blank issue that asks for a private contact and says nothing else.
   - type: textarea
     id: problem
     attributes:
