@@ -8,7 +8,7 @@ A project's own `CONTRIBUTING.md` adds what only that project needs: setup, stru
 
 **How to read them:**
 
-- **MUST**, **MUST NOT**, **NEVER**, and plain statements ("a branch is deleted") are rules without exception, unless the exception is written next to them. **May** leaves the choice open.
+- **MUST**, **MUST NOT**, **NEVER**, and plain statements ("a branch is deleted") are rules without exception, unless this file names the exception. **May** leaves the choice open.
 - "In short" is a summary. Where it and a section seem to differ, the section counts.
 - **Owner:** the person the project belongs to, or the maintainer the owner names in the project's own `CONTRIBUTING.md` to decide in their absence. **Maintainer:** anyone the owner lets push to the repository, the owner included. **Contributor:** everyone else.
 - **`main`** is the default branch of the repository, also where it has another name.
@@ -97,7 +97,7 @@ To sign explicitly when committing by hand:
 git commit -S -m "feat: add OAuth2 login"
 ```
 
-`-S` signs only that one commit. Without `commit.gpgsign`, every command that writes commits anew needs it too, or the signatures are lost: `git commit --amend -S`, `git rebase -S`, `git pull --rebase -S`, and `git cherry-pick -S`. Look at the signatures before you push. Each line should show a `G`:
+`-S` signs only that one commit. Without `commit.gpgsign`, every command that writes commits anew needs it too, or the signatures are lost: `git commit --amend -S`, `git rebase -S`, `git pull --rebase -S`, and `git cherry-pick -S`. Look at the signatures before you push, in a fork with `upstream/main` in place of `origin/main`, and before the first push of `main` with `HEAD` alone. Each of your commits should show a `G`. With GPG, a `U` means that the signature is good, but the key isn't marked as trusted on this computer:
 
 ```bash
 git log --format='%h %G? %s' origin/main..HEAD
@@ -167,7 +167,7 @@ Commits follow [Conventional Commits 1.0.0](https://www.conventionalcommits.org/
 
   A word stays when the meaning changes without it: "remove search page" isn't "remove search".
 - **Names keep their spelling:** Products and tools are written the way their makers write them, even mid-subject (Composer, PostgreSQL, but npm and nginx).
-- **Say what changed, not where it came from:** no *cherry-pick*, and no commit hashes outside the footer of a `revert`.
+- **Say what changed, not where it came from:** no *cherry-pick*, and no commit hashes except in the body and footer of a `revert`.
 
 **Code in backticks.** Anything written exactly as it's typed or read in code MUST be in backticks, in the header too. The same holds in the body of a commit, in pull requests, and in release notes. A file is always called by its real name: `` docs: update `README.md` ``, never "update readme" or "update README.md".
 
@@ -218,19 +218,19 @@ AI agents are never credited: no `Co-authored-by`, "Generated with", or similar 
 ### 2.5 Before each commit
 
 - The project's checks pass: tests, linter, type check, whichever it has.
-- A `fix` comes with a test that fails without it, and a new feature with tests of its own. Where the project has no tests, the change is tried by hand.
+- A `fix` comes with a test that fails without it, and a new feature with tests of its own. Where the project has no tests, or only a text or a look changes, the change is tried by hand.
 - `git diff --cached` shows only what belongs to this change. A rename or deletion staged earlier is easy to miss.
 - No secret is staged: no password, key, token, `.env` file, or personal data.
 - Git hooks aren't skipped (`--no-verify`). A hook that is wrong is fixed.
 
 ### 2.6 Pushed history stays
 
-- A commit that isn't pushed yet may still be corrected (`git commit --amend`).
+- A commit that isn't pushed yet, or only to a branch whose review hasn't begun ([5.6](#56-review)), may still be corrected (`git commit --amend`).
 - A commit that kept the rules of its day stays as it is when a rule changes later.
 - A type or message found wrong once it's on `main` stays too; the next commit gets it right.
 - A leaked secret that can be revoked, such as a password, a key, or a token, is revoked at once, and a new one takes its place. The history then stays: A rewrite doesn't reach the forks and clones that already have it ([10.1](#101-commits)).
 - The history of `main` is rewritten only to take out what must not be there and can't be made harmless: personal data, or a secret that can't be revoked. A tag that holds it goes too ([6.4](#64-release-steps)). A file committed by mistake, such as a very large one, is taken out in the same way only while no tag holds it. After that, it's deleted in a normal commit.
-- A rewrite can take the signatures off. Sign the commits again before you push them: `git rebase --force-rebase --gpg-sign --root`.
+- A rewrite can take the signatures off. Sign the commits again before you push them, from the last one whose hash didn't change: `git rebase --force-rebase --rebase-merges --gpg-sign <hash>`. Only when the first commit changed too, `--root` takes the place of the hash. A merge is made again without what was changed only in it, and Git doesn't say so. Afterward, `git diff <old-hash> HEAD`, with the hash of the last commit before the rewrite, must show only what you took out.
 
 ### 2.7 Writing style
 
@@ -273,22 +273,22 @@ Code, names, and exact quotations keep the characters they have. Backticks stay 
 
 #### Numbers, dates, and times
 
-| Topic                  | Rule                                                                                            | Example                                   |
-| ---------------------- | ----------------------------------------------------------------------------------------------- | ----------------------------------------- |
-| Numbers                | Zero through nine in words, 10 and above in figures                                             | zero errors, nine pages, 12 pages         |
-| Lengths of time        | Like other numbers, but in figures with a short unit                                            | five minutes, 30 days, 5 ms               |
-| Same kind of thing     | All in figures when one of them in the sentence is 10 or above                                  | 3 of 12 files                             |
-| Start of a sentence    | Reword the sentence. If that doesn't work, write the number in words. A year stays in figures   | Twelve files changed.                     |
-| Ordinals               | First through ninth in words, 10th and above in figures                                         | first, ninth, 10th, 21st                  |
-| Always in figures      | Percentages, measurements, ages, money, versions, and the numbers of steps, pages, and chapters | 25%, 5 MB, 5 years old, $5, 1.4.0, step 3 |
-| Large numbers          | A figure and a word                                                                             | 3 million                                 |
-| Decimals and thousands | A period for decimals, a comma for thousands                                                    | 3.14, 1,000                               |
-| Dates                  | Month, day, and year, with the month never shortened                                            | December 23, 2026                         |
-| Date inside a sentence | A comma after the year too                                                                      | On December 23, 2026, we released it.     |
-| Times                  | *AM* and *PM* in capitals, without periods, and always with minutes                             | 3:00 PM, 3:30 PM                          |
-| Time ranges            | *to* between the times                                                                          | 10:00 AM to 2:00 PM                       |
-| 12 o'clock             | *noon* and *midnight*                                                                           | The job runs at midnight.                 |
-| Centuries and decades  | Figures. A decade has no apostrophe before the *s*, and its short form has one in front         | 21st century, 1990s, '90s                 |
+| Topic                  | Rule                                                                                                      | Example                                   |
+| ---------------------- | --------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
+| Numbers                | Zero through nine in words, 10 and above in figures                                                       | zero errors, nine pages, 12 pages         |
+| Lengths of time        | Like other numbers, but in figures with a short unit                                                      | five minutes, 30 days, 5 ms               |
+| Same kind of thing     | All in figures when one of them in the sentence is 10 or above                                            | 3 of 12 files                             |
+| Start of a sentence    | Reword the sentence. If that doesn't work, write the number in words. A year stays in figures             | Twelve files changed.                     |
+| Ordinals               | First through ninth in words, 10th and above in figures                                                   | first, ninth, 10th, 21st                  |
+| Always in figures      | Percentages, measurements, ages, money, versions, and the numbers of steps, sections, pages, and chapters | 25%, 5 MB, 5 years old, $5, 1.4.0, step 3 |
+| Large numbers          | A figure and a word                                                                                       | 3 million                                 |
+| Decimals and thousands | A period for decimals, a comma for thousands                                                              | 3.14, 1,000                               |
+| Dates                  | Month, day, and year, with the month never shortened                                                      | December 23, 2026                         |
+| Date inside a sentence | A comma after the year too                                                                                | On December 23, 2026, we released it.     |
+| Times                  | *AM* and *PM* in capitals, without periods, and always with minutes                                       | 3:00 PM, 3:30 PM                          |
+| Time ranges            | *to* between the times                                                                                    | 10:00 AM to 2:00 PM                       |
+| 12 o'clock             | *noon* and *midnight*                                                                                     | The job runs at midnight.                 |
+| Centuries and decades  | Figures. A decade has no apostrophe before the *s*, and its short form has one in front                   | 21st century, 1990s, '90s                 |
 
 Dates have two exceptions:
 
@@ -320,19 +320,19 @@ Turkish texts follow the spelling rules of the Turkish Language Association (TDK
 
 ## 3. Commit types
 
-| Type       | Primary intent                                                                    | SemVer impact | Required proof or trigger                                             |
-| ---------- | --------------------------------------------------------------------------------- | ------------- | --------------------------------------------------------------------- |
-| `feat`     | Add a capability, or change or remove one on purpose                              | MINOR         | New or deliberately different observable behavior                     |
-| `fix`      | Correct behavior that was wrong: a bug, crash, or wrong value                     | PATCH         | A previously failing or wrong case now passes                         |
-| `perf`     | Make the project faster or lighter: latency, CPU, memory, network, queries        | PATCH         | The body gives the measurement where there is one                     |
-| `refactor` | Restructure code without changing behavior                                        | None          | Existing tests pass; zero external behavior change                    |
-| `style`    | Formatting, whitespace, indentation, semicolons, lint autofix                     | None          | Zero change in behavior or looks; a visible change is `feat` or `fix` |
-| `test`     | Add, update, or fix unit, integration, or end-to-end tests                        | None          | Only test files touched                                               |
-| `docs`     | Documentation only (`README.md`, guides, API docs, comments)                      | None          | Zero code or version metadata change                                  |
-| `build`    | Build system (Vite, webpack, `tsconfig`, `Dockerfile`) or dependencies            | None          | Artifact production or dependency tree changes                        |
-| `ci`       | Pipelines, GitHub Actions, runners, caching, deployment, and server configuration | None          | Automation or server config changes                                   |
-| `chore`    | First and release commit, `.gitignore`, tools that only check code, maintenance   | None          | Maintenance; NOT build or dependencies                                |
-| `revert`   | Revert a previous commit                                                          | PATCH         | Footer MUST include `Refs: <commit-hash>`                             |
+| Type       | Primary intent                                                                    | SemVer impact          | Required proof or trigger                                             |
+| ---------- | --------------------------------------------------------------------------------- | ---------------------- | --------------------------------------------------------------------- |
+| `feat`     | Add a capability, or change or remove one on purpose                              | MINOR                  | New or deliberately different observable behavior                     |
+| `fix`      | Correct behavior that was wrong: a bug, crash, or wrong value                     | PATCH                  | A previously failing or wrong case now passes                         |
+| `perf`     | Make the project faster or lighter: latency, CPU, memory, network, queries        | PATCH                  | The body gives the measurement where there is one                     |
+| `refactor` | Restructure code without changing behavior                                        | None                   | Existing tests pass; zero external behavior change                    |
+| `style`    | Formatting, whitespace, indentation, semicolons, lint autofix                     | None                   | Zero change in behavior or looks; a visible change is `feat` or `fix` |
+| `test`     | Add, update, or fix unit, integration, or end-to-end tests                        | None                   | Only tests or their settings touched                                  |
+| `docs`     | Documentation only (`README.md`, guides, API docs, comments)                      | None                   | Zero code or version metadata change                                  |
+| `build`    | Build system (Vite, webpack, `tsconfig.json`, `Dockerfile`) or dependencies       | None                   | Artifact production or dependency tree changes                        |
+| `ci`       | Pipelines, GitHub Actions, runners, caching, deployment, and server configuration | None                   | Automation or server config changes                                   |
+| `chore`    | First and release commit, `.gitignore`, settings of tools that only check code    | None                   | Maintenance; NOT build or dependencies                                |
+| `revert`   | Revert a previous commit                                                          | See [6.1](#61-version) | Footer MUST include `Refs: <commit-hash>`                             |
 
 The SemVer column holds from `1.0.0` on. How the version of a release is chosen, and what differs before `1.0.0`, is in [6.1](#61-version).
 
@@ -355,7 +355,7 @@ numeric IDs. Store the ID as text.
 
 ## 4. Choosing the type
 
-The type follows what the change does for whoever uses the project, not how big it is or which file it touches. *Whoever uses it* is a visitor of a site, a user of an app, or a developer calling a package or command.
+The type follows what the change does for whoever uses the project, not how big it is or which file it touches. *Whoever uses it* is a visitor of a site, a user of an app, or a developer calling a package or command. What the project puts out for its owner or for other machines counts too, such as statistics, a sitemap, or tags for search engines. Log lines for developers don't. *The project's code* is what runs when it's used, not its tests, build files, pipelines, or helper scripts.
 
 The meanings build on [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/), [`@commitlint/config-conventional`](https://github.com/conventional-changelog/commitlint/tree/master/@commitlint/config-conventional), and the [Angular guidelines](https://github.com/angular/angular/blob/main/contributing-docs/commit-message-guidelines.md). Those define the types in a line each; the steps below settle the cases they leave open. Here, `ci` also covers deployment and servers.
 
@@ -366,16 +366,17 @@ Before the first step:
 - If the commit does two things, or covers two types, split it ([4.8](#48-splitting-work-by-type)). Tests and documentation that belong to a change are part of it, not a second thing.
 - If all it does is add, update, or remove dependencies, with the code that the project needs to keep running ([4.8](#48-splitting-work-by-type)), it's `build`, even when the update fixes a bug or closes a security hole. The steps are for everything else, also for work that can't be split from a new package: Its type follows the main intent ([2.2](#22-hard-constraints)).
 - If it changes text that is itself the product, such as the instructions of a skill or a prompt, or the posts of a site, that text counts as the project's code or interface, not as documentation ([4.5](#45-other-close-pairs)).
+- If [4.5](#45-other-close-pairs) to [4.7](#47-settings-and-the-database) names the change, the type given there holds. The first commit and the release commit are `chore`.
 
 Then answer in order and stop at the first type.
 
-1. Does it only undo an earlier commit? `revert`. Two cases aren't meant: bringing back what was reverted ([10.1](#101-commits)) and going back to an older version of a package ([4.5](#45-other-close-pairs)).
-2. Does someone using it see or get different behavior, other than speed?
+1. Does it only undo an earlier commit? `revert`. Bringing back what was reverted isn't meant ([10.1](#101-commits)), and neither is going back to an older version of a package, which is `build` ([4.5](#45-other-close-pairs)).
+2. Does someone using it see or get different behavior, other than that it's faster or lighter?
    - Yes, and the old behavior was wrong ([4.2](#42-fix-or-feat)): `fix`
    - Yes, and the old behavior worked as intended: `feat`
    - No: Go on.
-3. Does it touch only documentation or comments? `docs`. Only tests? `test`. Only formatting? `style`
-4. Does it change the project's code, or a setting it runs with, to make it faster or lighter? `perf`
+3. Does it touch only the formatting of code? `style`. Only documentation or comments? `docs`. Only tests or their settings? `test`
+4. Does it make the project itself faster or lighter in use, whatever file it touches? `perf`
 5. Does it change the project's code in any other way? `refactor`
 6. Does it change how the project is built, or its dependencies? `build`
 7. Does it change pipelines, deployment, or server configuration? `ci`
@@ -383,18 +384,18 @@ Then answer in order and stop at the first type.
 
 **Ask about the lines, not the file.** A build file can change without changing the build. Before you use a type, ask its question about the lines that changed. If the answer is no, the type is wrong, even when a tool accepts it:
 
-| Type       | The question                                                                                    |
-| ---------- | ----------------------------------------------------------------------------------------------- |
-| `feat`     | Do these lines give someone using the project something new, or something different on purpose? |
-| `fix`      | Was something wrong for them before these lines, and is it right now?                           |
-| `perf`     | Do these lines make the project faster or lighter, with the same result?                        |
-| `refactor` | Do these lines change the project's code, while everyone gets the same as before?               |
-| `docs`     | Would the project run exactly the same without these lines, and do they only explain something? |
-| `test`     | Do these lines change only what the tests check, or how they check it?                          |
-| `style`    | Do these lines change only the formatting of the code?                                          |
-| `build`    | Do these lines change what is built or packed, how that is done, or which dependencies it uses? |
-| `ci`       | Do these lines change what a pipeline, a deployment, or a server does?                          |
-| `chore`    | Is the answer to all the others no, or is this the first or the release commit?                 |
+| Type       | The question                                                                                      |
+| ---------- | ------------------------------------------------------------------------------------------------- |
+| `feat`     | Do these lines give people something new or different on purpose, or are they a first part of it? |
+| `fix`      | Was something wrong for them before these lines, and is it right now?                             |
+| `perf`     | Do these lines make the project faster or lighter, with the same result?                          |
+| `refactor` | Do these lines change the project's code, while everyone gets the same as before?                 |
+| `docs`     | Would the project run exactly the same without these lines, and do they only explain something?   |
+| `test`     | Do these lines change only what the tests check, or how they check it?                            |
+| `style`    | Do these lines change only the formatting of the code?                                            |
+| `build`    | Do these lines change what is built or packed, how that is done, or which dependencies it uses?   |
+| `ci`       | Do these lines change what a pipeline, a deployment, or a server does?                            |
+| `chore`    | Is the answer to all the others no, or is this the first or the release commit?                   |
 
 Two changes to `.gitattributes` show the difference. A new `export-ignore` line changes what is in the source archive, so it's `build`. Removing `*.woff2 binary` from a project without such fonts changes nothing that is built, so it's `chore`.
 
@@ -470,18 +471,18 @@ A visible change is never `refactor`, `style`, `docs`, or `chore`, however small
 
 ### 4.5 Other close pairs
 
-| Pair                  | Use the first when                                        | Use the second when                                           |
-| --------------------- | --------------------------------------------------------- | ------------------------------------------------------------- |
-| `feat` or `refactor`  | Someone using the project can notice it                   | Only someone reading the code can notice it                   |
-| `perf` or `refactor`  | The reason is speed, memory, or query cost                | The reason is readability or structure                        |
-| `fix` or `perf`       | It was so slow that it failed (a timeout, a frozen page)  | It worked, only slower                                        |
-| `style` or `feat`     | The formatting of the code changes                        | The look of the interface changes, in CSS too                 |
-| `test` or `refactor`  | Only tests change, restructured ones included             | The project's code changes, with its tests                    |
-| `fix` with a test     | A fix and its test are one commit: `fix`                  | A test alone, for code that already works: `test`             |
-| `docs` or `fix`       | `README.md`, guides, code comments                        | Text that the running project shows                           |
-| `build` or `chore`    | Bundler, compiler, `Dockerfile`, dependencies, lock files | `.gitignore`, editor settings, tools that only check the code |
-| `ci` or `build`       | Pipeline, workflow, or runner config                      | What the pipeline runs to produce the package                 |
-| `refactor` or `chore` | The project's code changes, unused code removed included  | Neither the project's code nor its tests change               |
+| Pair                  | Use the first when                                        | Use the second when                                                     |
+| --------------------- | --------------------------------------------------------- | ----------------------------------------------------------------------- |
+| `feat` or `refactor`  | Someone using the project can notice it                   | Only someone reading the code can notice it                             |
+| `perf` or `refactor`  | The reason is speed, memory, or query cost                | The reason is readability or structure                                  |
+| `fix` or `perf`       | It was so slow that it failed (a timeout, a frozen page)  | It worked, only slower                                                  |
+| `style` or `feat`     | The formatting of the code changes                        | The look of the interface changes, in CSS too                           |
+| `test` or `refactor`  | Only tests change, restructured ones included             | The project's code changes, with its tests                              |
+| `fix` with a test     | A fix and its test are one commit: `fix`                  | A test alone, for code that already works: `test`                       |
+| `docs` or `fix`       | `README.md`, guides, code comments                        | Text that the running project shows                                     |
+| `build` or `chore`    | Bundler, compiler, `Dockerfile`, dependencies, lock files | `.gitignore`, settings of editors and of tools that only check the code |
+| `ci` or `build`       | Pipeline, workflow, or runner config                      | What the pipeline runs to produce the package                           |
+| `refactor` or `chore` | The project's code changes, unused code removed included  | Neither the project's code nor its tests change                         |
 
 - **Dependency updates** are always `build`, development tools included, and are a commit of their own ([4.8](#48-splitting-work-by-type)). When an update closes a security hole or fixes a bug, the body says so.
 - **The verb for a new version is always `bump`,** never *update* or *upgrade*, whether the step is large or small:
@@ -490,15 +491,13 @@ A visible change is never `refactor`, `style`, `docs`, or `chore`, however small
   - Going back to an older version: `` build: downgrade `vite` to 6.3.0 ``. The body says why.
   - *Update* stays free for everything else, such as `` docs: update `README.md` ``. The release of the project itself isn't a bump but `chore: release X.Y.Z`.
 - **A package and its lock file** are one commit. A project that people run, such as a site or an app, always has its lock file in Git.
-- **The lowest version of a language or runtime** that the project needs, such as PHP or Node.js, is a dependency too: `build`, marked as breaking when people have to update theirs.
+- **The lowest version of a language or runtime** that the project needs, such as PHP or Node.js, is a dependency too: `build`, marked as breaking when people who use the project have to update theirs.
 - **Versions that only a pipeline uses,** such as an action or the Node.js of a workflow, are `ci`.
-- **Text that is the product,** such as the instructions of a skill, a prompt, or a post: When the agent does something different, or readers read something different, it's `feat` or `fix`, as in [4.4](#44-interface-texts-and-looks). When only the wording of an instruction changes and the agent does the same, it's `refactor`. Text about the product, such as `README.md`, is `docs`, and so are rules for people who work on a project, such as this file.
-- **Pictures of the repository,** such as the social preview or those in `README.md`, are `chore`. A picture that people see in the product is `feat` or `fix`.
+- **Text that is the product,** such as the instructions of a skill, a prompt, or a post: When the agent does something different, or readers read something different, it's `feat` or `fix`, as in [4.4](#44-interface-texts-and-looks). When only the wording of an instruction changes and the agent does the same, it's `refactor`. Text about the product, such as `README.md`, is `docs`, and so are rules for the people and AI agents who work on a project, such as this file or `AGENTS.md`.
+- **Pictures of the repository,** such as the social preview or those in `README.md`, are `chore`, or part of the `docs` commit when the text around them changes too. A picture that people see in the product is `feat` or `fix`, or `perf` when only its file gets smaller.
 - **`LICENSE`** is `chore`. A change of its terms says in the body what is different. When people who use the project may have to act because of it, such as on a move from MIT to GPL, it's marked as breaking ([3.1](#31-breaking-changes)).
 - **Security fixes** in the project's own code are `fix`.
 - **Deprecating** something people use is `feat`: They now get a warning and a way to move on.
-
-The release commit is always `chore: release X.Y.Z`, never `build` ([6.4](#64-release-steps)).
 
 ### 4.6 `fix` or `ci`
 
@@ -517,7 +516,7 @@ A change on purpose follows the same idea:
 
 A setting or a migration takes the type of its effect:
 
-- A new option, or a table or column for something new: `feat`, in one commit with the feature that uses it, and also when it has to come first in a commit of its own
+- A new option, a table, a column, or code for something new: `feat`, in one commit with the feature that uses it. It's also `feat` when it comes first in a commit of its own, or is still turned off.
 - A wrong value or wrong data put right: `fix`
 - A value or an index for speed: `perf`
 - A rename or reshape that changes nothing for users: `refactor`
@@ -566,28 +565,36 @@ In both ways:
 
 **Work in several commits on a live project.** A project is live once people use it: It's deployed, or it has a release. From then on, ask one question before the first commit: Would `main` cause trouble if only some of the commits were on it?
 
-- **No:** Commit straight to `main`, as always. A single commit never needs a branch.
-- **Yes,** such as a page that is there before the data it shows: Make all the commits on a branch, and bring them to `main` together when the work is finished and checked:
+- **No:** Go on as always. A single commit never needs a branch for this.
+- **Yes,** such as a page that is there before the data it shows: Make all the commits on a branch, and bring them to `main` together when the work is finished and checked. Make the branch:
 
   ```bash
   git switch -c feat/order-history
-  # the commits, each signed and of its own type
+  ```
+
+  Make the commits, each signed and of its own type. Then put them on top of the newest `main`:
+
+  ```bash
   git switch main
   git pull
   git switch feat/order-history
   git rebase main
-  # the checks, once more
+  ```
+
+  Run the checks once more. When they pass:
+
+  ```bash
   git switch main
   git merge --ff-only feat/order-history
   git push origin main
   git branch -d feat/order-history
   ```
 
-  When `main` moved on again before the push, see [10.2](#102-main-and-pull-requests).
+  When `main` moved on again before the push, see [10.2](#102-main-and-pull-requests). The commits on `main` are then new ones, so the branch takes `-D` in place of `-d`. The same holds when the branch was pushed before the rebase.
 
   The commits stay separate and signed, and `main` gets them in one push, so that nothing half-finished goes live. When it isn't clear whether there would be trouble, use the branch.
 
-In a project that works through pull requests, such work is one pull request, since its parts must not go live one by one.
+In a project that works through pull requests, such work is one pull request, since its parts must not go live one by one. Its type follows the main intent.
 
 ### 5.2 Branch names
 
@@ -615,7 +622,7 @@ git push origin --delete <old-name>
 
 In a monorepo with independent versions, the last two forms also name the package ([7.1](#71-monorepo-with-independent-versions)).
 
-Two cases don't hold up the work: Branches that a tool names by itself, such as Dependabot, a release tool, or the **Revert** button on GitHub, keep their names; and a contributor's pull request isn't refused only because of its branch name, since the branch goes away on merging.
+Two cases don't hold up the work: Branches that a tool other than an AI agent names by itself, such as Dependabot, a release tool, or the **Revert** button on GitHub, keep their names; and a contributor's pull request isn't refused only because of its branch name, since the branch goes away on merging.
 
 ### 5.3 Opening a pull request
 
@@ -693,7 +700,7 @@ A pull request never contains a version tag or a version bump. Both belong to th
 ### 5.6 Review
 
 - **Answer every comment**, with a change or with a reason. A conversation is resolved once both sides agree; if they don't, the owner decides.
-- **Add changes as new commits.** Don't force-push once the review has begun, since the reviewer then can't see what is new. The one exception is signing commits that aren't signed ([10.1](#101-commits)).
+- **Add changes as new commits.** Don't force-push once the review has begun, since the reviewer then can't see what is new. The exceptions are signing commits that aren't signed, and taking out personal data or a secret that can't be revoked ([10.1](#101-commits)).
 - **When `main` has moved on** and there is a conflict, merge `main` into the branch, in a fork the `main` of the original project. That merge commit keeps the message Git gives it, and disappears on merging.
 - **In a project with one maintainer,** GitHub doesn't let them approve their own pull request, so the project doesn't require an approval. The checks and [2.5](#25-before-each-commit) still apply.
 - **The owner of the project decides** on the merge. An approval from an AI agent doesn't count as a review.
@@ -704,9 +711,11 @@ A pull request is merged when the checks pass, every conversation is resolved, a
 
 1. Use **squash and merge**. Each change is then one commit on `main`, and GitHub signs it.
 2. Check the message before confirming. The header is the title of the pull request; GitHub may suggest something else. Empty the body unless [2.4](#24-body-and-footer) calls for one, and make sure that a breaking change has its `BREAKING CHANGE:` footer, since without it nobody sees that the change breaks something. The `Co-authored-by` lines GitHub adds for the people who worked on it stay; one that names an AI agent is taken out.
-3. Delete the branch, on GitHub and on your computer. Git doesn't see that a squash merge holds its commits, so `-d` may refuse, and it then takes `-D`. Make sure first that the change is on `main`:
+3. Delete the branch, on GitHub and on your computer. Git doesn't see that a squash merge holds its commits, so `-d` may refuse, and it then takes `-D`. Switch to `main` first, and make sure that the change is on it. Where the branch is already deleted on GitHub, leave out the third command:
 
    ```bash
+   git switch main
+   git pull
    git push origin --delete fix/login-redirect
    git branch -D fix/login-redirect
    ```
@@ -744,7 +753,7 @@ In a public repository, the owner also turns on private vulnerability reporting,
 
 ## 6. Releases
 
-A project that publishes no releases, such as a website that goes live from `main`, skips this section and [8.2](#82-hotfixes). It needs no version, tag, or release notes; every other rule still applies. Without a word on it in the project's own `CONTRIBUTING.md`, a project publishes releases.
+A project that publishes no releases, such as a website that goes live from `main`, skips this section and [8.2](#82-hotfixes). It needs no version, tag, or release notes; every other rule still applies. Without a word on it in the project's own `CONTRIBUTING.md`, a website publishes none, and every other project does.
 
 ### 6.1 Version
 
@@ -756,7 +765,7 @@ Versions follow [Semantic Versioning](https://semver.org/). The highest row that
 | A `feat`                                                                                    | MINOR: `1.4.2` → `1.5.0` | MINOR: `0.4.2` → `0.5.0` |
 | A `fix`, a `perf`, or a `revert` of a released `feat`, `fix`, or `perf` that breaks nothing | PATCH: `1.4.2` → `1.4.3` | PATCH: `0.4.2` → `0.4.3` |
 
-`refactor`, `build`, `docs`, `test`, `style`, `ci`, and `chore` don't call for a release by themselves; they go out with the next one. The exception is a dependency update that closes a security hole or fixes a bug people meet: It's a `build` commit, and it calls for a PATCH.
+`refactor`, `build`, `docs`, `test`, `style`, `ci`, and `chore` don't call for a release by themselves; they go out with the next one. The exception is a `build` commit that closes a security hole, fixes a bug people meet, or lets them use a newer version of a dependency or runtime: It calls for a PATCH. When the owner publishes a release that has none of what calls for one, it's a PATCH too.
 
 A fix that a hotfix already released ([8.2](#82-hotfixes)) doesn't count again. When the version would be lower than a pre-release that is already out, such as `0.4.3` after `0.5.0-beta.1`, the owner decides.
 
@@ -832,11 +841,11 @@ Where a project keeps a `CHANGELOG.md`, the same notes go there, newest version 
    ```
 
    - **By hand,** the owner confirms with a second factor. A token that skips it isn't used.
-   - **From a pipeline,** use trusted publishing, which needs no token.
+   - **From a pipeline,** use trusted publishing, which needs no token. The package has to be on npm already, so the owner publishes its first version by hand. The owner also allows `npm publish` for the trusted publisher, since a new one allows only `npm stage publish`.
    - **A pre-release** is published with `--tag next`, and a fix for an older version with a tag of its own, such as `--tag release-1`; npm refuses names that look like a version, such as `v1`. Without `--tag`, npm refuses the version or gives it to everyone as the latest one.
    - A published version is never replaced. A mistake is put right by the next one.
 
-A pushed tag is never moved, overwritten, or deleted, with one exception: When personal data, or a secret that can't be revoked, is taken out of the history ([2.6](#26-pushed-history-stays)), every tag that still holds it is deleted too, since the tag would keep it within reach. The next PATCH takes its place. A mistake in a release is put right by the next one.
+A pushed tag is never moved, overwritten, or deleted, with one exception: When personal data, or a secret that can't be revoked, is taken out of the history ([2.6](#26-pushed-history-stays)), every tag that still holds it is deleted too, since the tag would keep it within reach. The next PATCH takes its place.
 
 ### 6.5 Supported versions and the end of a project
 
@@ -845,7 +854,7 @@ A pushed tag is never moved, overwritten, or deleted, with one exception: When p
 
 ## 7. Monorepos and automation
 
-A repository with a single package uses `vX.Y.Z` tags and, where it keeps one, a single `CHANGELOG.md` at the root. The rest of this section is for the others.
+A repository with a single package, or with parts that aren't published one by one, such as a collection of skills, uses `vX.Y.Z` tags and, where it keeps one, a single `CHANGELOG.md` at the root. The next two parts are for the others, and the rest is for all.
 
 ### 7.1 Monorepo with independent versions
 
@@ -856,17 +865,17 @@ A repository with a single package uses `vX.Y.Z` tags and, where it keeps one, a
 
 ### 7.2 Monorepo with lockstep versions
 
-All packages are bumped together under a single `vX.Y.Z` tag, with the release commit `chore: release X.Y.Z`. Scopes are used as in [7.1](#71-monorepo-with-independent-versions).
+All packages get the same new version under a single `vX.Y.Z` tag, with the release commit `chore: release X.Y.Z`. Scopes are used as in [7.1](#71-monorepo-with-independent-versions).
 
 ### 7.3 Release tools
 
 - **Changesets** (`.changeset/*.md`): The intent in the pull request drives versions. Do NOT edit `package.json` versions or `CHANGELOG.md` by hand in feature pull requests.
 - **Release Please or semantic-release:** Commit history drives versions. Let the tool make the release, and set it to the messages in [section 6](#6-releases). By default, these tools differ from the rules here in three ways, which their settings or a step of your own have to close:
-  - They make tags that aren't signed ([1.3](#13-ci-and-bot-signing)).
-  - They may give `1.0.0` too early: semantic-release starts there, and Release Please goes there on the first breaking change ([6.1](#61-version)).
-  - They see no release in a `build` commit, even when it closes a security hole. The owner starts that one by hand.
+  - They may make lightweight tags, which can't be signed, or tags without a signature ([1.3](#13-ci-and-bot-signing)).
+  - They may give `1.0.0` too early: semantic-release starts there, and so does Release Please for most kinds of projects, which also goes there on the first breaking change ([6.1](#61-version)).
+  - They see no release in a `build` commit, even when it calls for a release. The owner starts that one by hand.
 
-A release tool that the owner of the project has set up may commit, tag, push, and publish releases by itself, signed as [1.3](#13-ci-and-bot-signing) says. An AI agent isn't such a tool: It neither sets one up nor starts one unless the owner asks for it.
+A release tool that the owner of the project has set up may commit, tag, push, and publish releases by itself, signed as [1.3](#13-ci-and-bot-signing) says. An AI agent isn't such a tool: It sets one up only when the owner asks for it, and it never starts one.
 
 ### 7.4 Tools that check these rules
 
@@ -887,7 +896,7 @@ A workflow on GitHub Actions runs with rights to the repository, so each one kee
 
 Report a vulnerability privately, through **Report a vulnerability** on the repository's **Security and quality** tab, never in a public issue or pull request. If the button isn't there, open an issue that asks for a private contact and says nothing else.
 
-Do NOT discuss or fix a vulnerability (GHSA, CVE) publicly on `main` before the advisory is published. Work in the private fork that the draft advisory on GitHub offers. Its pull requests run no checks there, so run them on your own computer. Prepare one pull request with the signed fix, since GitHub merges all that are open there at once. On disclosure:
+Do NOT discuss a vulnerability (GHSA, CVE) publicly, or fix it on `main`, before the day it's disclosed. This is for holes in the project's own code: An update that closes a known one in a dependency is a normal `build` commit. Work in the private fork that the draft advisory on GitHub offers. Its pull requests run no checks there, so run them on your own computer. Prepare one pull request with the signed fix: GitHub merges all that are open there at once, and it refuses when more than one goes to `main`. On the day it's disclosed:
 
 1. Merge it. Rulesets don't hold for this merge, so check that the commit on `main` is signed and its message is right.
 2. Only then release, and tag the commit that is now on `main` ([6.4](#64-release-steps)). A tag made earlier could point to a commit that never gets there.
@@ -905,7 +914,7 @@ Use a hotfix branch only then, or when `main` already holds work that isn't read
    git switch -c hotfix/1.4.1 v1.4.0
    ```
 
-2. Commit only the fix, then the release commit:
+2. Commit only the fix, then the release commit, with `--allow-empty` where it changes no file ([6.4](#64-release-steps)):
 
    ```bash
    git commit -S -m "fix: stop crash on empty token"
@@ -929,14 +938,14 @@ This holds for every AI agent and assistant, whether it works by itself or toget
 
 - Create an unsigned commit or unsigned tag. Always verify `commit.gpgsign=true` or use `-S` and `-s`, with `rebase`, `cherry-pick`, and `--amend` too ([1.1](#11-signed-commits)).
 - Turn signing off, or skip a Git hook (`--no-verify`).
-- Add a `Co-authored-by` line, or any other line that credits an AI agent ([2.4](#24-body-and-footer)), even when its own tool tells it to. Such a tool is set not to: in Claude Code, with `"attribution": false` in the settings.
+- Add a `Co-authored-by` line, or any other line that credits an AI agent ([2.4](#24-body-and-footer)), even when its own tool tells it to. Only in someone else's project, the rules there count. Such a tool is set not to: in Claude Code, with `"attribution": false` in the settings, from version 2.1.281 on. Older versions of Claude Code then ignore the whole settings file.
 - Write a body when the header already tells the change.
 - Create a branch whose name doesn't follow [5.2](#52-branch-names).
 - Invent a scope that doesn't match an existing module or package name in the repository.
 - Bump the version or edit `CHANGELOG.md` by hand inside a regular `feat` or `fix` pull request. That happens only in the release commit, and in the commit that brings a hotfix into `main` ([8.2](#82-hotfixes)).
 - Delete, overwrite, or force-push any pushed release tag (`vX.Y.Z`).
 - Push anything: no commit, branch, or tag, to `main` or anywhere else. An agent may commit and tag locally when the person it works for asks for it; pushing is always left to a person.
-- Open, approve, merge, or close a pull request or an issue. An agent may write the title and the text; a person sends them.
+- Open, comment on, approve, merge, or close a pull request or an issue. An agent may write the title and the text; a person sends them.
 - Publish, edit, or delete a GitHub release. An agent may write its notes; publishing is left to the owner of the project or the owner's release tool ([7.3](#73-release-tools)). The same goes for a package, such as with `npm publish`.
 - Use `build` for the release commit. It's `chore: release X.Y.Z`.
 - Commit with a type it isn't sure of. It asks first and gives its own suggestion ([4.1](#41-decision-steps)).
@@ -958,7 +967,7 @@ The rules hold here too. Nobody gets on by skipping signatures, checks, or hooks
 | Two types seem to fit                       | Answer [4.1](#41-decision-steps) in order; the first type that fits is the right one. If it's still open, ask before committing, with your own suggestion                                                                                                                                                                                                                                                                                     |
 | A hook or check refuses something correct   | Fix the hook or check in a commit of its own first. A contributor who can't opens an issue                                                                                                                                                                                                                                                                                                                                                    |
 | Commits in a branch aren't signed           | `git rebase --force-rebase --gpg-sign origin/main`, in a fork `upstream/main`, then `git push --force-with-lease`. This is allowed during a review too, and needed, since unsigned commits can block the merge. Conflicts that a merge commit had solved have to be solved again                                                                                                                                                              |
-| Commits on `main` aren't signed             | Not pushed yet: `git rebase --force-rebase --gpg-sign origin/main`. With `main` in its place, Git reports success and signs nothing. Pushed: They stay                                                                                                                                                                                                                                                                                        |
+| Commits on `main` aren't signed             | Not pushed yet: `git rebase --force-rebase --gpg-sign origin/main`, or with `--root` in place of `origin/main` when `main` was never pushed. With `main` as the base, Git reports success and signs nothing. Pushed: They stay                                                                                                                                                                                                                |
 | The signing key is lost, stolen, or expired | Make a new key and add it to GitHub and to `allowed_signers` ([1.1](#11-signed-commits)). Remove a stolen one from GitHub at once, and put it on your list of revoked keys. Older commits keep their "Verified" mark                                                                                                                                                                                                                          |
 | A secret was committed                      | Not pushed yet: Take it out of every commit that has it, on other branches too. A later commit that deletes it doesn't help. Pushed: Revoke it at once and make a new one, then tell the owner, and look for signs that it was used. The history stays. Only what can't be revoked, and personal data, is taken out of the history and the tags ([2.6](#26-pushed-history-stays)). Then ask GitHub Support to clear the copies it still holds |
 | A commit that was reverted comes back       | Use its original type and description. The body says what is different now                                                                                                                                                                                                                                                                                                                                                                    |
@@ -966,26 +975,26 @@ The rules hold here too. Nobody gets on by skipping signatures, checks, or hooks
 
 ### 10.2 `main` and pull requests
 
-| What stops you                                    | What to do                                                                                                                                        |
-| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| The checks fail on `main`                         | This comes before all other work. If the fix isn't clear at once, `revert` the commit that caused it                                              |
-| A push to `main` is refused, since it moved on    | `git pull --rebase`, run the checks, look at the signatures ([1.1](#11-signed-commits)), and push again. For a release, see [10.3](#103-releases) |
-| The site or app is down for its users             | `revert` the cause and publish, then look for the proper fix                                                                                      |
-| A check fails now and then, without a reason      | Run it once more. If that happens again, open an issue; it's repaired, not ignored                                                                |
-| A check fails because an outside service is down  | Wait and run it again. Nothing is merged or released without it                                                                                   |
-| Nobody answers a pull request                     | Its author writes a reminder after seven days                                                                                                     |
-| The author no longer answers                      | After 30 days, a maintainer finishes the work, with credit to its author, or closes it. It can be opened again                                    |
-| A pull request of a tool breaks a rule for titles | The maintainer corrects the title before merging                                                                                                  |
+| What stops you                                    | What to do                                                                                                                                                                                      |
+| ------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The checks fail on `main`                         | This comes before all other work. If the fix isn't clear at once, undo the commit that caused it, a package with `build: downgrade` ([4.5](#45-other-close-pairs)), anything else with `revert` |
+| A push to `main` is refused, since it moved on    | `git pull --rebase`, run the checks, look at the signatures ([1.1](#11-signed-commits)), and push again. For a release, see [10.3](#103-releases)                                               |
+| The site or app is down for its users             | Undo the cause in the same way and publish, then look for the proper fix                                                                                                                        |
+| A check fails now and then, without a reason      | Run it once more. If that happens again, open an issue; it's repaired, not ignored                                                                                                              |
+| A check fails because an outside service is down  | Wait and run it again. Nothing is merged or released without it                                                                                                                                 |
+| Nobody answers a pull request                     | Its author writes a reminder after seven days                                                                                                                                                   |
+| The author no longer answers                      | After 30 days, a maintainer finishes the work, with credit to its author, or closes it. It can be opened again                                                                                  |
+| A pull request of a tool breaks a rule for titles | The maintainer corrects the title, and the footer of a `revert`, before merging                                                                                                                 |
 
 ### 10.3 Releases
 
-| What stops you                                  | What to do                                                                                                                                                                                                                                                      |
-| ----------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| There has been no release yet                   | The first one is `0.1.0`, or `1.0.0` when [6.1](#61-version) calls for it. When a file or the registry already has a higher version, the first tag goes on from there                                                                                           |
-| A mistake is found before the push              | `git tag -d v1.4.0`, correct the release commit with `git commit --amend`, and tag again. When that commit is already on `main`, delete only the tag, correct the mistake in a commit or pull request of its own, and tag that one                              |
-| The push is refused because `main` has moved on | `git tag -d v1.4.0`, `git pull --rebase`, and run the checks. Look at what came in: It's now part of the release, so the version and the notes may have to change. Then tag again. When the release commit was already on `main`, keep the tag and push only it |
-| The tag is pushed, but publishing failed        | Publish again from the same tag. The tag doesn't change                                                                                                                                                                                                         |
-| A published release is broken                   | Say so at the top of its notes and publish a PATCH. Mark the package as deprecated where the registry allows it                                                                                                                                                 |
+| What stops you                                  | What to do                                                                                                                                                                                                                                                                 |
+| ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| There has been no release yet                   | The first one is `0.1.0`, or `1.0.0` when [6.1](#61-version) calls for it. When a file or the registry already has a higher version, the first tag goes on from there                                                                                                      |
+| A mistake is found before the push              | `git tag -d v1.4.0`, correct the release commit with `git commit --amend`, and tag again. When that commit is already on `main`, delete only the tag, correct the mistake in a commit or pull request of its own, and tag that one                                         |
+| The push is refused because `main` has moved on | When the release commit was already on `main`, keep the tag and push only it. Otherwise: `git tag -d v1.4.0`, `git pull --rebase`, and run the checks. Look at what came in: It's now part of the release, so the version and the notes may have to change. Then tag again |
+| The tag is pushed, but publishing failed        | Publish again from the same tag. The tag doesn't change                                                                                                                                                                                                                    |
+| A published release is broken                   | Say so at the top of its notes and publish a PATCH. Mark the package as deprecated where the registry allows it                                                                                                                                                            |
 
 ### 10.4 AI agents
 
@@ -1006,6 +1015,7 @@ The rules hold here too. Nobody gets on by skipping signatures, checks, or hooks
   The [shared contributing rules](https://github.com/tedem/.github/blob/main/CONTRIBUTING.md) hold here: signing, commit messages, writing style, types, branches, pull requests, and releases. This file adds only what this project needs.
   ```
 
+- This repository works straight on `main` and publishes no releases.
 - Only the owner decides on a change. Anyone may suggest one in an issue of this repository.
 - A change holds for all projects from the moment it's on `main`, and only for what comes after it ([2.6](#26-pushed-history-stays)).
 - The commit is `docs`, and its body says why when the header doesn't make it clear. A change that people or tools have to act on is marked as breaking ([3.1](#31-breaking-changes)).
