@@ -23,8 +23,10 @@ GitHub reads a repository named `.github` for every project of its owner. A proj
 A project can have its own:
 
 - Its own `CONTRIBUTING.md`, `SECURITY.md`, or pull request template takes the place of the one here. A `CONTRIBUTING.md` of its own starts with a [link to these rules](CONTRIBUTING.md#11-when-these-rules-change), so that they still hold.
-- Its own `.github/ISSUE_TEMPLATE` folder takes the place of both forms, even if it holds only one.
+- Its own `.github/ISSUE_TEMPLATE` folder takes the place of both forms, even if it holds only one, or only a `config.yml`.
+
+A license isn't shared: Each project needs its own `LICENSE`.
 
 ## Checking the rules
 
-[`@tedem/commitlint-plugin-radar`](https://github.com/tedem/commitlint-plugin-radar) checks commit messages against many of these rules, and says how to put a message right.
+[Solo](https://github.com/tedem/solo) checks commit messages and texts against many of these rules, and says how to put them right.
